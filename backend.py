@@ -36,7 +36,7 @@ class URLCheckResponse(BaseModel):
     url: str
     status: str
     message: str
-    threat_types: list[str] = []
+    threat_types: list[str] = Field(default_factory=list)
 
 
 app = FastAPI(
