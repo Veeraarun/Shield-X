@@ -1,21 +1,45 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shield X</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Check URLs against known web security threats with Shield-X.">
+  <title>Shield-X | URL Threat Checker</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <h2>🔍 AI-Powered Threat Monitor</h2>
-        <input type="text" id="urlInput" placeholder="Enter a link">
-        <button id="checkButton">Check Risk</button>
-        <div class="risk-container">
-            <span id="result" class="badge">Risk Level: -</span>
-        </div>
-    </div>
-    <script src="script.js"></script>
+  <main class="container">
+    <p class="eyebrow">SHIELD-X · URL SECURITY</p>
+    <h1>Check before you click.</h1>
+    <p class="intro">Check a link against known malware and social-engineering threats.</p>
+
+    <form id="urlForm" novalidate>
+      <label for="urlInput">Website URL</label>
+      <input
+        type="url"
+        id="urlInput"
+        name="url"
+        placeholder="https://example.com"
+        autocomplete="url"
+        maxlength="2048"
+        required
+      >
+      <button id="checkButton" type="submit">Check URL</button>
+    </form>
+
+    <section class="result-wrap" aria-live="polite" aria-atomic="true">
+      <div id="result" class="result result--idle">
+        <strong>Ready to check</strong>
+        <p>Your result will appear here.</p>
+      </div>
+    </section>
+
+    <p class="disclaimer">
+      A result with no known match is not a guarantee that a website is safe.
+      Always use caution with unfamiliar links.
+    </p>
+  </main>
+  <script src="script.js"></script>
 </body>
 </html>
-
