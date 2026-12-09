@@ -1,80 +1,121 @@
-/* General Styling */
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #0b1220;
+  color: #edf2f7;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+
 body {
-  font-family: "Poppins", sans-serif;
-  text-align: center;
-  background-image: url(output-onlinegiftools.gif);
-  background-repeat: no-repeat; 
-  background-size: cover;
-  background-position: right;
-  background-attachment: fixed;
-  height: 100vw;
+  min-height: 100vh;
   margin: 0;
-  overflow: hidden;
-  font-family: 'Times New Roman', Times, serif;
-  margin: 0;
-  padding: 20px;
-
+  padding: 32px 18px;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 15% 10%, rgba(25, 104, 130, .28), transparent 42%),
+    radial-gradient(ellipse at 90% 85%, rgba(35, 82, 151, .24), transparent 40%),
+    #0b1220;
 }
 
-/* Card Layout */
 .container {
-  background: #72e164;
-  background-color: transparent;
-
-  max-width: 400px;
-  margin: auto;
-  padding: 20px;
-  border-radius: 10px;
-  box-shadow: 10px 10px 10px rgba(0, 0, 0, 0.1);
-  margin-top: 50px;
+  width: min(100%, 520px);
+  padding: clamp(24px, 6vw, 42px);
+  border: 1px solid rgba(148, 163, 184, .2);
+  border-radius: 22px;
+  background: rgba(17, 27, 45, .92);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .35);
 }
 
-/* Input Field */
+.eyebrow {
+  margin: 0 0 14px;
+  color: #67d8d0;
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 7vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+
+.intro {
+  margin: 16px 0 30px;
+  color: #aab8ca;
+  line-height: 1.6;
+}
+
+form { display: grid; gap: 11px; }
+
+label {
+  color: #dbe5f1;
+  font-size: .9rem;
+  font-weight: 650;
+}
+
 input {
-  width: 95%;
-  padding: 12px;
-  margin-top: 10px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
+  width: 100%;
+  min-width: 0;
+  padding: 15px 16px;
+  border: 1px solid #34445c;
+  border-radius: 11px;
+  outline: none;
+  background: #0b1423;
+  color: #f8fafc;
+  font: inherit;
 }
 
-/* Button */
+input:focus {
+  border-color: #52c9c1;
+  box-shadow: 0 0 0 3px rgba(82, 201, 193, .15);
+}
+
 button {
-  width: 80%;
-  padding: 12px;
-  margin-top: 10px;
-  background: linear-gradient(45deg, #30d313, #007086);
+  min-height: 50px;
+  margin-top: 5px;
+  border: 0;
+  border-radius: 11px;
+  background: linear-gradient(110deg, #20a99e, #2879c7);
   color: white;
-  font-size: 16px;
-  font-weight: bold;
-  border: none;
+  font: inherit;
+  font-weight: 750;
   cursor: pointer;
-  border-radius: 5px;
-  transition: 0.3s;
+  transition: filter .2s ease, transform .2s ease;
 }
 
-button:hover {
-  background: linear-gradient(45deg, #0056b3, #0092cc);
+button:hover:not(:disabled) { filter: brightness(1.12); transform: translateY(-1px); }
+button:disabled { cursor: wait; opacity: .65; }
+
+.result-wrap { margin-top: 24px; }
+
+.result {
+  padding: 17px;
+  border: 1px solid #34445c;
+  border-radius: 12px;
+  background: #0b1423;
+  line-height: 1.5;
 }
 
-/* Risk Level Display */
-.risk-container {
-  margin-top: 20px;
-  font-size: 18px;
-  font-weight: bold;
+.result p { margin: 7px 0 0; color: #b8c5d6; }
+.result--idle { border-color: #34445c; }
+.result--loading { border-color: #378bb9; }
+.result--danger { border-color: #e05252; background: rgba(126, 32, 42, .2); }
+.result--caution { border-color: #c99a3d; background: rgba(128, 89, 22, .16); }
+.result--error { border-color: #e05252; background: rgba(126, 32, 42, .2); }
+
+.disclaimer {
+  margin: 20px 0 0;
+  color: #8292a8;
+  font-size: .8rem;
+  line-height: 1.55;
 }
 
-/* Risk Level Badge */
-.badge {
-  display: inline-block;
-  padding: 8px 15px;
-  font-size: 16px;
-  border-radius: 5px;
-  color: white;
-  font-weight: bold;
+@media (max-width: 420px) {
+  body { padding: 16px 12px; }
+  .container { padding: 24px 19px; border-radius: 17px; }
 }
-
-/* Risk Level Colors */
-.safe { background-color: green; }
-.suspicious { background-color: orange; }
-.dangerous { background-color: red; }

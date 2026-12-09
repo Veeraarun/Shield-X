@@ -1,53 +1,34 @@
 # Shield-X 🛡️
 
-**Shield-X** is a lightweight web prototype for checking whether a URL appears in Google's Safe Browsing threat database. It was developed as a college hackathon project to explore practical web security and threat-intelligence workflows.
+Shield-X is an educational URL threat-checking application. It sends a submitted URL to the backend, which checks Google Safe Browsing for known malware and social-engineering matches.
 
-## ✨ Features
+> **Important:** A result with no known match does not prove that a URL is safe. Shield-X is a learning project, not a replacement for browser protections or professional security tooling.
 
-- URL input and validation at the UI level.
-- FastAPI endpoint for URL analysis.
-- Google Safe Browsing API integration.
-- Checks for malware and social-engineering threats.
-- Simple frontend risk-status display.
-- Responsive, minimal interface.
-- Demo screenshot and GIF included in the repository.
+## Features
 
-## 🏗️ Architecture
+- FastAPI backend with a versioned JSON API.
+- HTTP/HTTPS URL validation and request size limits.
+- Google Safe Browsing integration kept on the server.
+- Explicit threat, no-known-match, and service-error states.
+- Responsive frontend with accessible result announcements.
+- Automated backend tests with mocked upstream responses.
+
+## Architecture
 
 ```text
-Browser
-   │
-   │ GET /check_url/?url=...
-   ▼
-FastAPI Backend
-   │
-   │ threatMatches:find
-   ▼
-Google Safe Browsing API
-   │
-   ▼
-Threat result
-   │
-   ▼
-Browser UI
+Browser (HTML/CSS/JavaScript)
+       | POST /api/v1/check (JSON)
+       v
+FastAPI validation and API
+       | HTTPS request (server-side API key)
+       v
+Google Safe Browsing
+       |
+       v
+Threat result returned to browser
 ```
 
-## 🛠️ Tech Stack
-
-**Frontend**
-- HTML5
-- CSS3
-- Vanilla JavaScript
-
-**Backend**
-- Python
-- FastAPI
-- Requests
-
-**Security / Threat Intelligence**
-- Google Safe Browsing API
-
-## 📁 Project Structure
+## Project structure
 
 ```text
 Shield-X/
@@ -57,68 +38,100 @@ Shield-X/
 ├── style.css
 ├── requirements.txt
 ├── .env.example
-├── screenshot.png
-├── output-onlinegiftools.gif
+├── .gitignore
 ├── test.py
 └── README.md
 ```
 
-## 🚀 Local Setup
+## Requirements
 
-### 1. Clone
+- Python 3.10+
+- A Google Safe Browsing API key for live URL checks
+- A modern browser
+
+## Local setup
+
+1. Clone the repository and enter the folder:
+
+   ```bash
+   git clone https://github.com/Veeraarun/Shield-X.git
+   cd Shield-X
+   ```
+
+2. Create and activate a virtual environment:
+
+   ```bash
+   python -m venv .venv
+   # Windows PowerShell:
+   .venv\Scripts\Activate.ps1
+   # macOS/Linux:
+   source .venv/bin/activate
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   python -m pip install -r requirements.txt
+   ```
+
+4. Create a local `.env` file based on `.env.example`, then set `GOOGLE_API_KEY` to a **newly rotated** Google Safe Browsing key. Never commit the real `.env` file or place the key in frontend JavaScript.
+
+5. Start the API:
+
+   ```bash
+   uvicorn backend:app --reload --port 8000
+   ```
+
+6. Serve the frontend from the project directory in a second terminal (for example, with VS Code Live Server on port 5500), then open its local URL. The default backend URL is `http://127.0.0.1:8000`.
+
+The backend loads `.env` through `python-dotenv`. For deployment, configure environment variables in the hosting provider instead of uploading an env file.
+
+## API
+
+### `GET /health`
+
+Returns a simple service health response.
+
+### `POST /api/v1/check`
+
+Request:
+
+```json
+{ "url": "https://example.com" }
+```
+
+Possible successful statuses:
+
+- `threat_detected`: a known threat match was returned.
+- `no_known_threat`: no match was returned by the checked database; this is not a safety guarantee.
+
+Invalid input returns HTTP 422. Missing server configuration returns HTTP 503. Upstream timeout and connection/service failures return HTTP 504 or 502.
+
+Interactive API documentation is available at `/docs` while the backend is running.
+
+## Run tests
 
 ```bash
-git clone https://github.com/Veeraarun/Shield-X.git
-cd Shield-X
+python -m pytest -q
 ```
 
-### 2. Install dependencies
+Tests mock the Google Safe Browsing request. They do not need a real API key and do not make external API calls.
 
-```bash
-python -m pip install -r requirements.txt
-```
+## Security and deployment notes
 
-### 3. Configure the API key
+- Rotate any API key that was ever committed to Git. Deleting a key from the latest version does not remove it from Git history.
+- Keep the API key server-side and restrict it in Google Cloud where practical.
+- Set `CORS_ORIGINS` to the exact deployed frontend origin(s); do not use a wildcard in production.
+- Deploy the frontend and backend over HTTPS. Set `window.SHIELD_X_API_URL` before loading `script.js` to point the frontend at the deployed API.
+- Add authentication, abuse protection/rate limiting, monitoring, and quota controls before exposing this as a public service.
 
-Create a local `.env` file or configure the environment variable directly:
+## Limitations
 
-```env
-GOOGLE_API_KEY=your_api_key_here
-```
+Shield-X checks only the threat categories configured in the backend and only against the provider's available threat data. New, unreported, or unsupported threats may not be detected. A clean result must never be interpreted as a guarantee.
 
-The application reads `GOOGLE_API_KEY` from the environment. Never commit `.env` or real API credentials.
-
-### 4. Start the API
-
-```bash
-uvicorn backend:app --reload --port 8000
-```
-
-The frontend currently expects the backend at `http://127.0.0.1:8000`.
-
-## ⚠️ Security Note
-
-**Never commit API keys to GitHub.** If an API key was previously committed to this repository, revoke/rotate that credential and use a replacement stored in an environment variable. Removing a key from the latest file does not remove it from Git history.
-
-## 🔍 How It Works
-
-1. The user enters a URL.
-2. The browser sends it to the FastAPI `/check_url/` endpoint.
-3. FastAPI queries Google Safe Browsing for malware/social-engineering matches.
-4. The backend returns whether matches were found.
-5. The frontend displays the result.
-
-## 📌 Project Status
-
-Hackathon/educational prototype. It demonstrates the core URL threat-checking workflow but is not a complete production security product.
-
-## 👥 Team
+## Team
 
 - Veeraarun V
 - Vettrivelan G
 - Ammu Krishnaprasad
 - Roshni A
-
-## 👤 Repository Owner
-
-**Veeraarun V** — [GitHub](https://github.com/Veeraarun)
