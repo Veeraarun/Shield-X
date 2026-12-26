@@ -32,6 +32,11 @@ Threat result returned to browser
 
 ```text
 Shield-X/
+├── .github/
+│   └── workflows/
+│       └── tests.yml
+├── tests/
+│   └── test_backend.py
 ├── backend.py
 ├── index.html
 ├── script.js
@@ -39,7 +44,6 @@ Shield-X/
 ├── requirements.txt
 ├── .env.example
 ├── .gitignore
-├── test.py
 └── README.md
 ```
 
