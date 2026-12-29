@@ -107,6 +107,12 @@ def check_url(request: URLCheckRequest):
             status_code=502, detail="The threat-intelligence service returned an invalid response."
         ) from exc
 
+    if not isinstance(result, dict):
+        raise HTTPException(
+            status_code=502,
+            detail="The threat-intelligence service returned an invalid response.",
+        )
+
     matches = result.get("matches") or []
     threat_types = sorted(
         {match.get("threatType", "UNKNOWN") for match in matches if isinstance(match, dict)}
