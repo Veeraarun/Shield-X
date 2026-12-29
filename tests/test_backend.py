@@ -79,6 +79,25 @@ def test_no_match_is_not_labelled_guaranteed_safe(monkeypatch):
     assert "does not guarantee" in response.json()["message"]
 
 
+def test_non_object_upstream_json_returns_bad_gateway(monkeypatch):
+    monkeypatch.setenv("GOOGLE_API_KEY", "test-key")
+
+    class FakeResponse:
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return ["unexpected", "upstream", "payload"]
+
+    monkeypatch.setattr(backend.requests, "post", lambda *args, **kwargs: FakeResponse())
+    response = client.post("/api/v1/check", json={"url": "https://example.com"})
+
+    assert response.status_code == 502
+    assert response.json()["detail"] == (
+        "The threat-intelligence service returned an invalid response."
+    )
+
+
 def test_upstream_timeout_returns_gateway_timeout(monkeypatch):
     monkeypatch.setenv("GOOGLE_API_KEY", "test-key")
 
