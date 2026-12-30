@@ -118,3 +118,26 @@ def test_upstream_error_returns_bad_gateway(monkeypatch):
     monkeypatch.setattr(backend.requests, "post", fail)
     response = client.post("/api/v1/check", json={"url": "https://example.com"})
     assert response.status_code == 502
+
+
+@pytest.mark.parametrize(
+    "matches",
+    ["unexpected", {"threatType": "MALWARE"}, [None], [{"threatType": 123}]],
+)
+def test_malformed_matches_payload_returns_bad_gateway(monkeypatch, matches):
+    monkeypatch.setenv("GOOGLE_API_KEY", "test-key")
+
+    class FakeResponse:
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"matches": matches}
+
+    monkeypatch.setattr(backend.requests, "post", lambda *args, **kwargs: FakeResponse())
+    response = client.post("/api/v1/check", json={"url": "https://example.com"})
+
+    assert response.status_code == 502
+    assert response.json()["detail"] == (
+        "The threat-intelligence service returned an invalid response."
+    )
